@@ -5,21 +5,19 @@ import Logo from "./Logo";
 import Button from "./Button";
 import Icon from "./Icon";
 import { useTheme } from "../theme/ThemeContext";
+import { routes } from "../routes";
+import { services } from "../data/services";
 import "./Navbar.css";
 
-const links = [
-  { to: "/", label: "Home" },
-  { to: "/solutions", label: "Solutions" },
-  { to: "/industries", label: "Industries" },
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact Us" },
-];
+const links = routes
+  .filter((r) => r.navLabel)
+  .map((r) => ({ to: r.path, label: r.navLabel as string }));
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
-  const { theme, toggleTheme } = useTheme();
+  const { toggleTheme } = useTheme();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -40,7 +38,7 @@ export default function Navbar() {
   return (
     <header className={`nav ${scrolled ? "nav--scrolled" : ""}`}>
       <div className="container nav__inner">
-        <Link to="/" className="nav__logo" aria-label="Telegroup Security home">
+        <Link to="/" className="nav__logo" aria-label="TeleGroup Security home">
           <Logo height={62} />
         </Link>
 
@@ -66,12 +64,11 @@ export default function Navbar() {
           <button
             className="nav__theme"
             onClick={toggleTheme}
-            aria-label={
-              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-            }
-            title={theme === "dark" ? "Light mode" : "Dark mode"}
+            aria-label="Switch between light and dark mode"
+            title="Switch between light and dark mode"
           >
-            <Icon name={theme === "dark" ? "sun" : "moon"} size={19} />
+            <Icon name="sun" size={19} className="theme-icon--dark" />
+            <Icon name="moon" size={19} className="theme-icon--light" />
           </button>
         </div>
 
@@ -116,6 +113,16 @@ export default function Navbar() {
                   </NavLink>
                 </motion.div>
               ))}
+            </nav>
+            <nav className="nav__mobile-services" aria-label="Services">
+              <span className="nav__mobile-services-title">Services</span>
+              <ul>
+                {services.map((s) => (
+                  <li key={s.slug}>
+                    <NavLink to={`/${s.slug}`}>{s.navLabel}</NavLink>
+                  </li>
+                ))}
+              </ul>
             </nav>
             <div className="nav__mobile-foot">
               <Button to="/contact#contact-form">Request a Quote</Button>

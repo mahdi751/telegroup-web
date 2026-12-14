@@ -1,0 +1,102 @@
+{
+  "/images/access-control.webp": {
+    "width": 1400,
+    "height": 934
+  },
+  "/images/ai-surveillance.webp": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/alarm-intrusion.webp": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/auto-dealerships.webp": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/cctv-hero.webp": {
+    "width": 1400,
+    "height": 934
+  },
+  "/images/commercial-properties.webp": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/commercial.webp": {
+    "width": 768,
+    "height": 476
+  },
+  "/images/construction-sites.webp": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/industrial-manufacturing.webp": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/low-voltage.webp": {
+    "width": 1400,
+    "height": 939
+  },
+  "/images/mobile-towers.webp": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/monitoring-support.webp": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/municipal-government.webp": {
+    "width": 1400,
+    "height": 933
+  },
+  "/images/network.webp": {
+    "width": 1024,
+    "height": 662
+  },
+  "/images/office-team.webp": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/reliability.webp": {
+    "width": 1343,
+    "height": 1007
+  },
+  "/images/residential-multi-family.webp": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/restaurant-retail.webp": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/special-events.webp": {
+    "width": 1400,
+    "height": 933
+  },
+  "/images/alarm.webp": {
+    "width": 768,
+    "height": 448
+  },
+  "/images/residential.webp": {
+    "width": 768,
+    "height": 479
+  },
+  "/images/restaurants.webp": {
+    "width": 600,
+    "height": 401
+  },
+  "/images/warehouses.webp": {
+    "width": 768,
+    "height": 512
+  },
+  "/brand/logo-dark.webp": {
+    "width": 440,
+    "height": 196
+  },
+  "/brand/logo-light.webp": {
+    "width": 440,
+    "height": 196
+  }
+}

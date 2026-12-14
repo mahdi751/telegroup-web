@@ -7,14 +7,15 @@ import CountUp from "../components/CountUp";
 import CtaBand from "../components/CtaBand";
 import HeritageVisual from "../components/HeritageVisual";
 import { stats, method, whyUs } from "../data/site";
+import { imgSize } from "../data/images";
 import "./About.css";
 
 export default function About() {
   return (
     <>
       <Seo
-        title="About | A Family Heritage in Security, Telegroup Security"
-        description="Telegroup Security is built on a family heritage in security and low-voltage work spanning more than 15 years, carried into the next generation in Canada and combined with modern technology."
+        title="About TeleGroup Security | Windsor Security Company"
+        description="Family-owned Windsor security company. Installers of access control, cameras, alarms and intercoms. 2473 Ouellette Ave, Suite 4."
         path="/about"
       />
 
@@ -22,14 +23,14 @@ export default function About() {
         <div className="pagehero__grid" aria-hidden="true" />
         <div className="container pagehero__inner pagehero__inner--split">
           <div className="pagehero__copy">
-            <span className="eyebrow">About us</span>
-            <h1 className="display">
+            <h1 className="eyebrow">About TeleGroup Security</h1>
+            <p className="display">
               Built on experience.
               <br />
               <span className="gold">Focused on protection.</span>
-            </h1>
+            </p>
             <p className="lead">
-              Telegroup Security designs, installs, and supports security and
+              TeleGroup Security designs, installs, and supports security and
               technology infrastructure for commercial, industrial, and residential
               properties, built around one goal: helping clients protect their
               property with systems that are clean, reliable, and designed for
@@ -108,7 +109,7 @@ export default function About() {
                 </li>
                 <li>
                   <span className="about-story__point-head">
-                    <Icon name="check" size={16} /> Working With Telegroup
+                    <Icon name="check" size={16} /> Working With TeleGroup
                   </span>
                   <p>
                     One accountable team from consultation through
@@ -122,7 +123,7 @@ export default function About() {
 
           <Reveal className="about-story__aside" delay={0.1}>
             <div className="about-photo">
-              <img src="/images/office-team.jpg" alt="The Telegroup Security team at work" loading="lazy" />
+              <img src="/images/office-team.webp" alt="The TeleGroup Security team at work" {...imgSize("/images/office-team.webp")} loading="lazy" decoding="async" />
               <span className="about-photo__badge">
                 <Icon name="people" size={18} /> One accountable team
               </span>
@@ -181,7 +182,7 @@ export default function About() {
       <section className="section--light section why-sec">
         <div className="container">
           <Reveal className="sectionhead sectionhead--center">
-            <span className="eyebrow">Why clients choose Telegroup</span>
+            <span className="eyebrow">Why clients choose TeleGroup</span>
             <h2 className="h2">
               Trusted. Reliable. <span className="gold">Built to perform.</span>
             </h2>

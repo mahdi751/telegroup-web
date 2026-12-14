@@ -4,7 +4,12 @@ import Button from "../components/Button";
 export default function NotFound() {
   return (
     <>
-      <Seo title="Page Not Found | Telegroup Security" description="The page you're looking for could not be found." path="/404" />
+      <Seo
+        title="Page Not Found | TeleGroup Security"
+        description="The page you're looking for could not be found."
+        path="/404"
+        noindex
+      />
       <section
         className="pagehero"
         style={{ minHeight: "70vh", display: "grid", placeItems: "center", textAlign: "center" }}
@@ -22,7 +27,7 @@ export default function NotFound() {
           </p>
           <div style={{ marginTop: 34, display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
             <Button to="/">Back to Home</Button>
-            <Button to="/contact#contact-form" variant="ghost">
+            <Button to="/contact" variant="ghost">
               Contact Us
             </Button>
           </div>

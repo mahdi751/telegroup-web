@@ -1,16 +1,21 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Logo from "./Logo";
 import Icon from "./Icon";
-import { company, solutions, industries } from "../data/site";
+import { company, fullAddress, industries } from "../data/site";
+import { services } from "../data/services";
+import { PRIVACY_PATH } from "../data/privacyPolicy";
 import "./Footer.css";
 
 export default function Footer() {
-  const year = new Date().getFullYear();
+  const [year, setYear] = useState(__BUILD_YEAR__);
+  useEffect(() => setYear(new Date().getFullYear()), []);
+
   return (
     <footer className="footer">
       <div className="container footer__top">
         <div className="footer__brand">
-          <Link to="/" className="footer__logo" aria-label="Telegroup Security home">
+          <Link to="/" className="footer__logo" aria-label="TeleGroup Security home">
             <Logo variant="on-dark" height={88} />
           </Link>
           <p className="footer__tag">
@@ -28,19 +33,22 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="footer__col">
-          <h3 className="footer__heading">Solutions</h3>
+        <nav className="footer__col" aria-labelledby="footer-services">
+          <h2 className="footer__heading" id="footer-services">Services</h2>
           <ul>
-            {solutions.slice(0, 6).map((s) => (
+            {services.map((s) => (
               <li key={s.slug}>
-                <Link to={`/solutions#${s.slug}`}>{s.title.replace(" Systems", "").replace(" Infrastructure", "")}</Link>
+                <Link to={`/${s.slug}`}>{s.navLabel}</Link>
               </li>
             ))}
+            <li>
+              <Link to="/solutions">All solutions</Link>
+            </li>
           </ul>
-        </div>
+        </nav>
 
-        <div className="footer__col">
-          <h3 className="footer__heading">Industries</h3>
+        <nav className="footer__col" aria-labelledby="footer-industries">
+          <h2 className="footer__heading" id="footer-industries">Industries</h2>
           <ul>
             {industries.map((i) => (
               <li key={i.slug}>
@@ -48,10 +56,18 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
 
         <div className="footer__col footer__contact">
-          <h3 className="footer__heading">Contact</h3>
+          <h2 className="footer__heading">Contact</h2>
+          <address className="footer__nap">
+            <span>{company.name}, </span>
+            <a href={company.directionsUrl} target="_blank" rel="noopener noreferrer">
+              {fullAddress}
+            </a>
+            <span>, </span>
+            <a href={company.phoneHref}>{company.phone}</a>
+          </address>
           <ul>
             <li>
               <a href={company.phoneHref}>
@@ -63,25 +79,22 @@ export default function Footer() {
                 <Icon name="mail" size={16} /> {company.email}
               </a>
             </li>
-            <li>
-              <a href="https://telegroup.ca">
-                <Icon name="globe" size={16} /> {company.web}
-              </a>
-            </li>
             <li className="footer__addr">
-              <Icon name="pin" size={16} />
-              <span>
-                {company.address.street}
-                <br />
-                {company.address.city} {company.address.region} {company.address.postal}
-              </span>
+              <Icon name="clock" size={16} />
+              <span>Hours: {company.hours.display}</span>
             </li>
           </ul>
         </div>
       </div>
 
       <div className="container footer__bottom">
-        <p>© {year} Telegroup Security. All rights reserved.</p>
+        <p>
+          © {year} {company.name}. All rights reserved.{" "}
+          <span aria-hidden="true">·</span>{" "}
+          <Link to={PRIVACY_PATH} className="footer__legal">
+            Privacy Policy
+          </Link>
+        </p>
         <p className="footer__power">
           <span className="gold">The Power To Protect</span>
         </p>

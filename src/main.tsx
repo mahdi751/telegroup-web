@@ -4,10 +4,11 @@ import { BrowserRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { ThemeProvider } from "./theme/ThemeContext";
 import App from "./App";
+import { matchRoute } from "./routes";
 import "./styles/global.css";
 import "./styles/ui.css";
 
-ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
+const app = (
   <React.StrictMode>
     <HelmetProvider>
       <ThemeProvider>
@@ -20,3 +21,16 @@ ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
     </HelmetProvider>
   </React.StrictMode>
 );
+
+const container = document.getElementById("root") as HTMLElement;
+
+async function start() {
+  if (container.hasChildNodes()) {
+    await matchRoute(window.location.pathname).preload?.();
+    ReactDOM.hydrateRoot(container, app);
+  } else {
+    ReactDOM.createRoot(container).render(app);
+  }
+}
+
+void start();

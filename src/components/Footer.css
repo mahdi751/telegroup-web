@@ -136,3 +136,29 @@
     text-align: center;
   }
 }
+
+.footer__nap {
+  font-style: normal;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #c9cace;
+  margin-bottom: 18px;
+}
+.footer__nap a {
+  color: #c9cace;
+  text-decoration: underline;
+  text-decoration-color: rgba(214, 169, 84, 0.45);
+  text-underline-offset: 3px;
+  transition: color 0.2s var(--ease);
+}
+.footer__nap a:hover {
+  color: var(--gold);
+}
+.footer__legal {
+  color: #c9cace;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer__legal:hover {
+  color: var(--gold);
+}
