@@ -17,39 +17,36 @@ const STORAGE_KEY = "tg-theme";
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-function readStoredTheme(): Theme | null {
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    return stored === "light" || stored === "dark" ? stored : null;
-  } catch {
-    return null;
-  }
+function readDocumentTheme(): Theme {
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
 
-function getInitialTheme(): Theme {
-  if (typeof window === "undefined") return "dark";
-  return readStoredTheme() ?? "dark";
+function applyTheme(theme: Theme) {
+  document.documentElement.dataset.theme = theme;
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (meta) meta.content = theme === "dark" ? "#0a0a0b" : "#ffffff";
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  /* No rendered markup depends on the theme (logos and icons swap via CSS on
+     [data-theme]), so the client can start from the theme the pre-paint script
+     already applied without a hydration mismatch, and without a post-mount
+     context update that would interrupt hydration of Suspense boundaries. */
+  const [theme, setTheme] = useState<Theme>(() =>
+    typeof document === "undefined" ? "dark" : readDocumentTheme()
+  );
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    const meta = document.querySelector<HTMLMetaElement>(
-      'meta[name="theme-color"]'
-    );
-    if (meta) meta.content = theme === "dark" ? "#0a0a0b" : "#ffffff";
-  }, [theme]);
+    applyTheme(readDocumentTheme());
+  }, []);
 
   const toggleTheme = useCallback(() => {
-    setTheme((current) => {
-      const next = current === "dark" ? "light" : "dark";
-      try {
-        window.localStorage.setItem(STORAGE_KEY, next);
-      } catch {}
-      return next;
-    });
+    const next: Theme = readDocumentTheme() === "dark" ? "light" : "dark";
+    applyTheme(next);
+    setTheme(next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {}
   }, []);
 
   return (

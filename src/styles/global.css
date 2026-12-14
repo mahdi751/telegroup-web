@@ -362,3 +362,20 @@ h4 {
   );
   border: 0;
 }
+
+/* ---------- Theme-swapped assets (SSR-safe, no hydration mismatch) ---------- */
+picture {
+  display: block;
+}
+.logo-theme--light,
+.theme-icon--light {
+  display: none;
+}
+[data-theme="light"] .logo-theme--dark,
+[data-theme="light"] .theme-icon--dark {
+  display: none;
+}
+[data-theme="light"] .logo-theme--light,
+[data-theme="light"] .theme-icon--light {
+  display: block;
+}

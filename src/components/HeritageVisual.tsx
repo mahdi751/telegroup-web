@@ -22,10 +22,10 @@ export default function HeritageVisual() {
             <circle cx="230" cy="230" r="204" className="hv-compass-ring" />
             {Array.from({ length: 12 }).map((_, i) => {
               const angle = (i * 30 * Math.PI) / 180;
-              const x1 = 230 + Math.cos(angle) * 196;
-              const y1 = 230 + Math.sin(angle) * 196;
-              const x2 = 230 + Math.cos(angle) * 210;
-              const y2 = 230 + Math.sin(angle) * 210;
+              const x1 = +(230 + Math.cos(angle) * 196).toFixed(3);
+              const y1 = +(230 + Math.sin(angle) * 196).toFixed(3);
+              const x2 = +(230 + Math.cos(angle) * 210).toFixed(3);
+              const y2 = +(230 + Math.sin(angle) * 210).toFixed(3);
               return (
                 <line
                   key={i}

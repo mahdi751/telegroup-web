@@ -22,8 +22,8 @@ const nodes = industryNodes.map((node, i) => {
   const angle = ((i * 45 - 90) * Math.PI) / 180;
   return {
     ...node,
-    left: CENTER_PCT + Math.cos(angle) * RING_RADIUS_PCT,
-    top: CENTER_PCT + Math.sin(angle) * RING_RADIUS_PCT,
+    left: +(CENTER_PCT + Math.cos(angle) * RING_RADIUS_PCT).toFixed(3),
+    top: +(CENTER_PCT + Math.sin(angle) * RING_RADIUS_PCT).toFixed(3),
   };
 });
 
@@ -59,8 +59,8 @@ export default function CoverageRadarVisual() {
             <circle
               key={i}
               className={`cr-glow cr-glow--${i}`}
-              cx={230 + Math.cos((((i * 45 - 90) * Math.PI) / 180)) * 170}
-              cy={230 + Math.sin((((i * 45 - 90) * Math.PI) / 180)) * 170}
+              cx={+(230 + Math.cos((((i * 45 - 90) * Math.PI) / 180)) * 170).toFixed(3)}
+              cy={+(230 + Math.sin((((i * 45 - 90) * Math.PI) / 180)) * 170).toFixed(3)}
               r="30"
             />
           ))}

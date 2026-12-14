@@ -23,7 +23,7 @@ export default function CountUp({ value, duration = 1.8 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: false, margin: "-80px" });
   const { prefix, number, suffix, hasNumber } = parseValue(value);
-  const [display, setDisplay] = useState(0);
+  const [display, setDisplay] = useState(number);
 
   useEffect(() => {
     if (!hasNumber) return;
@@ -48,7 +48,7 @@ export default function CountUp({ value, duration = 1.8 }: CountUpProps) {
   return (
     <span ref={ref}>
       {prefix}
-      {display.toLocaleString()}
+      {display.toLocaleString("en-US")}
       {suffix}
     </span>
   );

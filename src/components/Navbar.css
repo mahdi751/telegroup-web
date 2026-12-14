@@ -135,6 +135,7 @@
   height: calc(100dvh - var(--nav-h));
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
 }
 
 .nav__mobile-links {
@@ -162,6 +163,37 @@
   color: var(--gold);
 }
 
+.nav__mobile-services {
+  padding: 18px 4px 0;
+}
+.nav__mobile-services-title {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+  margin-bottom: 10px;
+}
+.nav__mobile-services ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.nav__mobile-services a {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: var(--text-hi);
+}
+.nav__mobile-services a.active {
+  border-color: var(--gold);
+  color: var(--gold);
+}
 .nav__mobile-foot {
   margin-top: auto;
   display: flex;
