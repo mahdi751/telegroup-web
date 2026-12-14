@@ -1,7 +1,7 @@
 export const PRIVACY_PATH = "/privacy-policy";
 
 export const privacyPolicy = {
-  lastUpdated: null as string | null,
+  lastUpdated: "2026-12-14" as string | null,
 };
 
 export type PolicyBlock =
