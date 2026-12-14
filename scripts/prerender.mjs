@@ -124,7 +124,11 @@ async function verifyAssets() {
   }
 }
 
-function checkPage(html, route) {
+/* Preview deploys mark the privacy policy noindex while its date is still
+   "pending publication"; every other build must index it normally. */
+const PREVIEW_NOINDEX = new Set(["/privacy-policy"]);
+
+function checkPage(html, route, deployEnv) {
   const where = route.path;
   const body = html.slice(html.indexOf("<body"));
   const h1s = (body.match(/<h1[\s>]/g) || []).length;
@@ -133,7 +137,10 @@ function checkPage(html, route) {
   if (titles.length !== 1) fail(`${where}: expected exactly 1 <title>, found ${titles.length}`);
   const descs = html.match(/<meta[^>]+name="description"/g) || [];
   if (descs.length !== 1) fail(`${where}: expected exactly 1 meta description, found ${descs.length}`);
-  if (route.indexable) {
+  const previewNoindex = deployEnv === "preview" && PREVIEW_NOINDEX.has(route.path);
+  if (previewNoindex) {
+    if (!/name="robots"[^>]+noindex/.test(html)) fail(`${where}: preview build should be noindex`);
+  } else if (route.indexable) {
     const expected = route.path === "/" ? `${SITE}/` : `${SITE}${route.path}`;
     const canon = html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/);
     if (!canon || canon[1] !== expected) fail(`${where}: canonical should be ${expected}, got ${canon?.[1]}`);
@@ -216,7 +223,7 @@ async function main() {
     seen.add(route.path);
     const result = await render(route.path);
     const html = inject(template, result, releaseMeta + routeAssets(manifest, route.module));
-    checkPage(html, route);
+    checkPage(html, route, release.deployEnv);
     checkJsonLd(html, route.path);
     collectAssets(html);
     const file = route.path === "/" ? "index.html" : `${route.path.slice(1)}.html`;
