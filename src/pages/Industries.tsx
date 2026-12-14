@@ -6,14 +6,15 @@ import Reveal, { Stagger, staggerItem } from "../components/Reveal";
 import CtaBand from "../components/CtaBand";
 import CoverageRadarVisual from "../components/CoverageRadarVisual";
 import { industries, industryImages } from "../data/site";
+import { imgSize } from "../data/images";
 import "./Industries.css";
 
 export default function Industries() {
   return (
     <>
       <Seo
-        title="Industries We Serve | Construction, Commercial, Industrial & More, Telegroup Security"
-        description="Purpose-built security for construction sites, commercial properties, residential & multi-family, industrial & manufacturing, restaurant & retail, auto dealerships, special events, and municipal & government across Windsor–Essex."
+        title="Commercial Security Windsor | Industries We Serve | TeleGroup"
+        description="Security and access control for offices, condos, retail, industrial, healthcare and parking facilities across Windsor & Essex County."
         path="/industries"
       />
 
@@ -21,10 +22,10 @@ export default function Industries() {
         <div className="pagehero__grid" aria-hidden="true" />
         <div className="container pagehero__inner pagehero__inner--split">
           <div className="pagehero__copy">
-            <span className="eyebrow">Industries we serve</span>
-            <h1 className="display">
+            <h1 className="eyebrow">Security Systems for Every Industry in Windsor-Essex</h1>
+            <p className="display">
               Purpose-built for <span className="gold">your property.</span>
-            </h1>
+            </p>
             <p className="lead">
               Every property has its own security challenges. We design each system
               around the site, the operation, and the level of risk, so the
@@ -56,7 +57,7 @@ export default function Industries() {
           {industries.map((ind, i) => (
             <article key={ind.slug} id={ind.slug} className="ind-block">
               <Reveal className="ind-block__banner" y={20}>
-                <img src={industryImages[ind.slug]} alt={ind.title} loading="lazy" />
+                <img src={industryImages[ind.slug]} alt={ind.title} {...imgSize(industryImages[ind.slug])} loading="lazy" decoding="async" />
                 <div className="ind-block__banner-overlay" />
                 <div className="ind-block__banner-content">
                   <div className="ind-block__icon">

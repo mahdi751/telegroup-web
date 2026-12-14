@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
 import Button from "../components/Button";
 import Icon from "../components/Icon";
@@ -6,17 +7,19 @@ import Reveal, { Stagger, staggerItem } from "../components/Reveal";
 import CtaBand from "../components/CtaBand";
 import BuildingVisual from "../components/BuildingVisual";
 import { solutions, assurance, solutionImages } from "../data/site";
+import { services, serviceForSolution } from "../data/services";
+import { imgSize } from "../data/images";
 import "./Solutions.css";
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "Telegroup Security Solutions",
-  itemListElement: solutions.map((s, i) => ({
-    "@type": "Service",
+  name: "TeleGroup Security services",
+  itemListElement: services.map((s, i) => ({
+    "@type": "ListItem",
     position: i + 1,
-    name: s.title,
-    description: s.short,
+    name: s.navLabel,
+    url: `https://telegroup.ca/${s.slug}`,
   })),
 };
 
@@ -24,8 +27,8 @@ export default function Solutions() {
   return (
     <>
       <Seo
-        title="Solutions | AI Surveillance, Access Control & Low-Voltage, Telegroup Security"
-        description="Eight integrated capabilities: AI surveillance, access control, alarms, network infrastructure, smart automation, low-voltage cabling, mobile camera towers, and 24/7 monitoring, engineered around your property."
+        title="Security Solutions Windsor | Cameras, Access Control, Alarms"
+        description="Card access, CCTV, alarm monitoring, video intercoms and network cabling, designed and installed by TeleGroup Security in Windsor-Essex."
         path="/solutions"
         jsonLd={jsonLd}
       />
@@ -34,10 +37,10 @@ export default function Solutions() {
         <div className="pagehero__grid" aria-hidden="true" />
         <div className="container pagehero__inner pagehero__inner--split">
           <div className="pagehero__copy">
-            <span className="eyebrow">Solutions</span>
-            <h1 className="display">
+            <h1 className="eyebrow">Security Solutions for Windsor-Essex Businesses</h1>
+            <p className="display">
               Built around <span className="gold">your property.</span>
-            </h1>
+            </p>
             <p className="lead">
               Every property has different risks, access points, network needs,
               and daily operations. We design each system around how your space is
@@ -49,6 +52,20 @@ export default function Solutions() {
                 Explore Capabilities
               </Button>
             </div>
+            <nav className="service-links service-links--hero" aria-labelledby="sol-services-title">
+              <h2 className="service-links__title" id="sol-services-title">
+                Our services
+              </h2>
+              <ul>
+                {services.map((s) => (
+                  <li key={s.slug}>
+                    <Link to={`/${s.slug}`}>
+                      {s.navLabel} <Icon name="arrow" size={14} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
           <div className="pagehero__visual">
             <BuildingVisual />
@@ -66,7 +83,7 @@ export default function Solutions() {
             >
               <Reveal className="sol-row__media" y={20}>
                 <div className="sol-row__panel">
-                  <img src={solutionImages[s.slug]} alt={s.title} loading="lazy" />
+                  <img src={solutionImages[s.slug]} alt={s.title} {...imgSize(solutionImages[s.slug])} loading="lazy" decoding="async" />
                   <div className="sol-row__badge">
                     <Icon name={s.icon} size={22} />
                   </div>
@@ -86,9 +103,16 @@ export default function Solutions() {
                     </motion.div>
                   ))}
                 </Stagger>
-                <Button to="/contact#contact-form" variant="ghost" className="sol-row__cta">
-                  Request a quote
-                </Button>
+                <div className="sol-row__actions">
+                  <Button to="/contact#contact-form" variant="ghost" className="sol-row__cta">
+                    Request a quote
+                  </Button>
+                  {serviceForSolution(s.slug) && (
+                    <Link to={`/${serviceForSolution(s.slug)!.slug}`} className="sol-row__more">
+                      {serviceForSolution(s.slug)!.navLabel} in Windsor <Icon name="arrow" size={15} />
+                    </Link>
+                  )}
+                </div>
               </Reveal>
             </article>
           ))}

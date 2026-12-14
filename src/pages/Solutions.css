@@ -144,3 +144,30 @@
     grid-template-columns: 1fr;
   }
 }
+
+.sol-row__actions {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+.sol-row__actions .sol-row__cta {
+  margin-top: 0;
+}
+.sol-row__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--gold-text);
+}
+.sol-row__more:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.service-links--hero {
+  margin-top: 36px;
+  padding-top: 24px;
+}

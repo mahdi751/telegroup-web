@@ -1,23 +1,87 @@
+export const SITE_URL = "https://telegroup.ca";
+
+const mapsQuery = encodeURIComponent(
+  "TeleGroup Security, 2473 Ouellette Ave, Suite 4, Windsor, ON N8X 1L5"
+);
+
 export const company = {
-  name: "Telegroup Security",
+  name: "TeleGroup Security",
+  legalName: "1001645323 Ontario Inc.",
   tagline: "The Power To Protect",
   positioning: "The Power To Protect",
-  phone: "519-258-1888",
+  phone: "(519) 258-1888",
   phoneHref: "tel:+15192581888",
+  phoneSchema: "+1-519-258-1888",
   email: "info@telegroup.ca",
   web: "www.telegroup.ca",
   address: {
-    street: "2473 Ouellette Ave Unit-4",
+    street: "2473 Ouellette Ave, Suite 4",
     city: "Windsor",
     region: "ON",
     postal: "N8X 1L5",
     country: "Canada",
+    countryCode: "CA",
   },
+  hours: {
+    display: "Mon–Fri 9:00 AM–7:00 PM",
+    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "09:00",
+    closes: "19:00",
+  },
+  directionsUrl: `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`,
+  mapEmbedUrl: `https://www.google.com/maps?q=${mapsQuery}&output=embed`,
+  logoUrl: `${SITE_URL}/logo-dark.png`,
   region: "Windsor · Essex · Southwestern Ontario · Michigan",
   social: {
     facebook: "https://www.facebook.com/TelegroupCA",
     instagram: "https://www.instagram.com/telegroup_security",
   },
+};
+
+export const fullAddress = `${company.address.street}, ${company.address.city}, ${company.address.region} ${company.address.postal}`;
+
+export const areasServed = [
+  "Windsor",
+  "LaSalle",
+  "Tecumseh",
+  "Amherstburg",
+  "Lakeshore",
+  "Kingsville",
+  "Leamington",
+  "Essex",
+];
+
+export const businessId = `${SITE_URL}/#business`;
+
+export const businessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": businessId,
+  name: company.name,
+  legalName: company.legalName,
+  url: `${SITE_URL}/`,
+  logo: company.logoUrl,
+  image: company.logoUrl,
+  telephone: company.phoneSchema,
+  email: company.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: company.address.street,
+    addressLocality: company.address.city,
+    addressRegion: company.address.region,
+    postalCode: company.address.postal,
+    addressCountry: company.address.countryCode,
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: company.hours.days,
+      opens: company.hours.opens,
+      closes: company.hours.closes,
+    },
+  ],
+  areaServed: areasServed.map((name) => ({ "@type": "City", name })),
+  sameAs: [company.social.facebook, company.social.instagram],
 };
 
 export const stats = [
@@ -431,25 +495,25 @@ export const serviceAreas = [
 ];
 
 export const solutionImages: Record<string, string> = {
-  "ai-surveillance": "/images/ai-surveillance.png",
-  "access-control": "/images/access-control.jpg",
-  "alarm-intrusion": "/images/alarm-intrusion.png",
-  "network-wifi": "/images/network.jpg",
-  "smart-automation": "/images/reliability.jpeg",
-  "low-voltage": "/images/low-voltage.jpeg",
-  "mobile-towers": "/images/mobile-towers.png",
-  "monitoring-support": "/images/monitoring-support.png",
+  "ai-surveillance": "/images/ai-surveillance.webp",
+  "access-control": "/images/access-control.webp",
+  "alarm-intrusion": "/images/alarm-intrusion.webp",
+  "network-wifi": "/images/network.webp",
+  "smart-automation": "/images/reliability.webp",
+  "low-voltage": "/images/low-voltage.webp",
+  "mobile-towers": "/images/mobile-towers.webp",
+  "monitoring-support": "/images/monitoring-support.webp",
 };
 
 export const industryImages: Record<string, string> = {
-  construction: "/images/construction-sites.png",
-  commercial: "/images/commercial-properties.png",
-  residential: "/images/residential-multi-family.png",
-  "industrial-manufacturing": "/images/industrial-manufacturing.png",
-  "restaurants-retail": "/images/restaurant-retail.png",
-  "auto-dealerships": "/images/auto-dealerships.png",
-  "special-events": "/images/special-events.jpg",
-  "municipal-government": "/images/municipal-government.jpg",
+  construction: "/images/construction-sites.webp",
+  commercial: "/images/commercial-properties.webp",
+  residential: "/images/residential-multi-family.webp",
+  "industrial-manufacturing": "/images/industrial-manufacturing.webp",
+  "restaurants-retail": "/images/restaurant-retail.webp",
+  "auto-dealerships": "/images/auto-dealerships.webp",
+  "special-events": "/images/special-events.webp",
+  "municipal-government": "/images/municipal-government.webp",
 };
 
 export const propertyTypes = [

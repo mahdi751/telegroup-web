@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import { services } from "../data/services";
+import { imgSize } from "../data/images";
 import { motion } from "framer-motion";
 import Seo from "../components/Seo";
 import Button from "../components/Button";
@@ -13,8 +15,8 @@ import {
   industries,
   stats,
   method,
-  company,
   solutionImages,
+  businessJsonLd,
   industryImages,
 } from "../data/site";
 import "./Home.css";
@@ -23,9 +25,10 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="Telegroup Security | The Power To Protect, Windsor & Essex County"
-        description="Telegroup Security designs, installs, and supports AI surveillance, access control, alarms, networking, and low-voltage infrastructure across Windsor–Essex and Southwestern Ontario. One accountable team, built around your property."
+        title="Security Systems & Access Control Windsor ON | TeleGroup Security"
+        description="Access control, security cameras, alarms and intercoms for businesses and homes in Windsor & Essex County. Call 519-258-1888 for a free quote."
         path="/"
+        jsonLd={businessJsonLd}
       />
 
       {/* ---------------- HERO ---------------- */}
@@ -33,16 +36,16 @@ export default function Home() {
         <div className="hero__grid-bg" aria-hidden="true" />
         <div className="container hero__inner">
           <div className="hero__copy">
-            <motion.span
+            <motion.h1
               className="eyebrow"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              {company.region}
-            </motion.span>
+              Security Systems &amp; Access Control in Windsor, Ontario
+            </motion.h1>
 
-            <motion.h1
+            <motion.p
               className="hero__title"
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -51,7 +54,7 @@ export default function Home() {
               The Power
               <br />
               <span className="gold">To Protect.</span>
-            </motion.h1>
+            </motion.p>
 
             <motion.p
               className="hero__lead"
@@ -59,9 +62,11 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              Security technology and low-voltage infrastructure, designed,
-              installed, and supported by one accountable team. We build systems
-              that detect, deter, and respond, not just record.
+              Access control installation, security camera installation, alarms
+              and video intercoms for businesses and homes across Windsor and
+              Essex County, designed, installed, and supported by one
+              accountable team. We build systems that detect, deter, and
+              respond, not just record.
             </motion.p>
 
             <motion.div
@@ -135,7 +140,7 @@ export default function Home() {
               <motion.div key={s.slug} variants={staggerItem} style={{ display: "flex" }}>
                 <Link to={`/solutions#${s.slug}`} className="media-card">
                   <div className="media-card__media">
-                    <img src={solutionImages[s.slug]} alt={s.title} loading="lazy" />
+                    <img src={solutionImages[s.slug]} alt={s.title} {...imgSize(solutionImages[s.slug])} loading="lazy" decoding="async" />
                     <span className="media-card__badge">
                       <Icon name={s.icon} size={20} />
                     </span>
@@ -152,6 +157,21 @@ export default function Home() {
               </motion.div>
             ))}
           </Stagger>
+
+          <nav className="service-links" aria-labelledby="home-services-title">
+            <h3 className="service-links__title" id="home-services-title">
+              Our services in Windsor &amp; Essex County
+            </h3>
+            <ul>
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link to={`/${s.slug}`}>
+                    {s.navLabel} <Icon name="arrow" size={14} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </section>
 
@@ -160,7 +180,7 @@ export default function Home() {
         <div className="ddr__glow" aria-hidden="true" />
         <div className="container ddr__inner">
           <Reveal className="ddr__head">
-            <span className="eyebrow">The Telegroup difference</span>
+            <span className="eyebrow">The TeleGroup difference</span>
             <h2 className="h2 text-balance">
               Designed to <span className="gold">detect</span>,{" "}
               <span className="gold">deter</span>, and{" "}
@@ -207,7 +227,7 @@ export default function Home() {
         <div className="method-sec__glow" aria-hidden="true" />
         <div className="container">
           <Reveal className="sectionhead">
-            <span className="eyebrow">The Telegroup method</span>
+            <span className="eyebrow">The TeleGroup method</span>
             <h2 className="h2">Engineered in four phases.</h2>
             <p className="lead">
               A disciplined process from first site walk to long-term support,
@@ -244,7 +264,7 @@ export default function Home() {
             {industries.map((ind) => (
               <motion.div key={ind.slug} variants={staggerItem} style={{ display: "flex" }}>
                 <Link to={`/industries#${ind.slug}`} className="ind-tile">
-                  <img src={industryImages[ind.slug]} alt={ind.title} loading="lazy" />
+                  <img src={industryImages[ind.slug]} alt={ind.title} {...imgSize(industryImages[ind.slug])} loading="lazy" decoding="async" />
                   <div className="ind-tile__overlay" />
                   <div className="ind-tile__content">
                     <Icon name={ind.icon} size={26} className="ind-tile__icon" />
