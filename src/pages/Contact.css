@@ -316,3 +316,69 @@ a.contact-card__value:hover {
     gap: 18px;
   }
 }
+
+.contact-hours + .contact-hours {
+  margin-top: 12px;
+}
+
+/* Privacy notice under submit */
+.contact-form__consent {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  text-transform: none;
+}
+.contact-form__consent a {
+  color: var(--gold-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Click-to-load map: no request to Google until the visitor asks for it */
+.contact-map {
+  margin-top: 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--ink-700), var(--ink-800));
+}
+.contact-map__frame {
+  display: block;
+  width: 100%;
+  height: 320px;
+  border: 0;
+}
+.contact-map__placeholder {
+  position: relative;
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.contact-map__placeholder > svg {
+  color: var(--gold);
+}
+.contact-map__addr {
+  color: var(--text-hi);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.contact-map__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.contact-map__note {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  text-transform: none;
+}
+.contact-map__note a {
+  color: var(--gold-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

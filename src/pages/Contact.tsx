@@ -1,11 +1,12 @@
-import { useState, type FormEvent, type ReactNode } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode, type Ref } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import Seo from "../components/Seo";
 import Icon from "../components/Icon";
 import Reveal, { Stagger, staggerItem } from "../components/Reveal";
 import LiveMonitorVisual from "../components/LiveMonitorVisual";
-import { company, propertyTypes, solutions, serviceAreas } from "../data/site";
+import { company, fullAddress, propertyTypes, solutions, serviceAreas } from "../data/site";
+import { PRIVACY_PATH } from "../data/privacyPolicy";
 import "./Contact.css";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -21,6 +22,33 @@ export default function Contact() {
   const [params] = useSearchParams();
   const prefillLocation = params.get("location") || "";
   const prefillPackage = params.get("package") || "";
+  const prefillDetails = prefillPackage
+    ? `Security Snapshot suggested: ${prefillPackage}.\n\n`
+    : "";
+
+  /* Prefill is applied after hydration so the server HTML and the first client
+     render match. A field is only written while it is empty or still holds the
+     value we wrote, so it never overwrites what the visitor typed. */
+  const locationRef = useRef<HTMLInputElement>(null);
+  const detailsRef = useRef<HTMLTextAreaElement>(null);
+  const written = useRef({ location: "", details: "" });
+  useEffect(() => {
+    const apply = (
+      el: HTMLInputElement | HTMLTextAreaElement | null,
+      key: "location" | "details",
+      value: string
+    ) => {
+      if (!el || !value) return;
+      if (el.value === "" || el.value === written.current[key]) {
+        el.value = value;
+        written.current[key] = value;
+      }
+    };
+    apply(locationRef.current, "location", prefillLocation);
+    apply(detailsRef.current, "details", prefillDetails);
+  }, [prefillLocation, prefillDetails, status]);
+
+  const [mapLoaded, setMapLoaded] = useState(false);
 
   const validate = (data: FormData) => {
     const e: Record<string, string> = {};
@@ -90,7 +118,7 @@ export default function Contact() {
         <>
           {company.address.street}
           <br />
-          {company.address.city} {company.address.region} {company.address.postal}
+          {company.address.city}, {company.address.region} {company.address.postal}
         </>
       ),
     },
@@ -99,8 +127,8 @@ export default function Contact() {
   return (
     <>
       <Seo
-        title="Contact | Request a Quote, Telegroup Security"
-        description="Contact Telegroup Security in Windsor, Ontario. Call 519-258-1888 or request a quote. We walk the site, map the risks, and respond with a clear proposal within one business day."
+        title="Contact TeleGroup Security | Free Security Quote Windsor"
+        description="Call 519-258-1888 or visit 2473 Ouellette Ave, Suite 4, Windsor. Free quotes on security cameras, access control and alarms."
         path="/contact"
       />
 
@@ -108,10 +136,10 @@ export default function Contact() {
         <div className="pagehero__grid" aria-hidden="true" />
         <div className="container pagehero__inner pagehero__inner--split contact-hero">
           <div className="pagehero__copy">
-            <span className="eyebrow">Contact us</span>
-            <h1 className="display">
+            <h1 className="eyebrow">Contact TeleGroup Security</h1>
+            <p className="display">
               Let's engineer your <span className="gold">protection strategy.</span>
-            </h1>
+            </p>
             <p className="lead">
               Tell us about your property, your security needs, and the right
               solution for your project. We'll walk the site, map the risks, and
@@ -149,7 +177,7 @@ export default function Contact() {
                 </div>
                 <h3>Request received.</h3>
                 <p>
-                  Thank you, a member of the Telegroup Security team will reach
+                  Thank you, a member of the TeleGroup Security team will reach
                   out within one business day.
                 </p>
                 <button className="btn btn--ghost" onClick={() => setStatus("idle")}>
@@ -173,7 +201,7 @@ export default function Contact() {
                 <Field
                   label="Project location"
                   name="project_location"
-                  defaultValue={prefillLocation}
+                  inputRef={locationRef}
                 />
                 <div className="field">
                   <label htmlFor="property">Property type</label>
@@ -208,11 +236,7 @@ export default function Contact() {
                     id="details"
                     name="project_details"
                     rows={4}
-                    defaultValue={
-                      prefillPackage
-                        ? `Security Snapshot suggested: ${prefillPackage}.\n\n`
-                        : undefined
-                    }
+                    ref={detailsRef}
                     placeholder="Tell us about your property, entrances, current systems, and what you'd like to protect."
                   />
                 </div>
@@ -232,6 +256,10 @@ export default function Contact() {
                     <span>{status === "submitting" ? "Sending…" : "Submit request"}</span>
                     {status !== "submitting" && <Icon name="arrow" size={18} className="btn__icon" />}
                   </button>
+                  <p className="contact-form__consent">
+                    By sending this form you agree to our{" "}
+                    <Link to={PRIVACY_PATH}>Privacy Policy</Link>.
+                  </p>
                 </div>
               </form>
             )}
@@ -277,9 +305,60 @@ export default function Contact() {
             <div className="contact-hours">
               <Icon name="clock" size={18} />
               <div>
+                <strong>Business hours</strong>
+                <span>{company.hours.display}</span>
+              </div>
+            </div>
+
+            <div className="contact-hours">
+              <Icon name="clock" size={18} />
+              <div>
                 <strong>Response time</strong>
                 <span>Quotes delivered within one business day.</span>
               </div>
+            </div>
+
+            <div className="contact-map">
+              {mapLoaded ? (
+                <iframe
+                  className="contact-map__frame"
+                  src={company.mapEmbedUrl}
+                  title={`Map showing ${company.name}, ${company.address.street}, ${company.address.city}`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  allowFullScreen
+                />
+              ) : (
+                <div className="contact-map__placeholder">
+                  <Icon name="pin" size={26} />
+                  <p className="contact-map__addr">
+                    {company.name}
+                    <br />
+                    {fullAddress}
+                  </p>
+                  <div className="contact-map__actions">
+                    <button
+                      type="button"
+                      className="btn btn--primary contact-map__show"
+                      onClick={() => setMapLoaded(true)}
+                    >
+                      <span>Show map</span>
+                    </button>
+                    <a
+                      className="btn btn--ghost"
+                      href={company.directionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>Get directions</span>
+                    </a>
+                  </div>
+                  <p className="contact-map__note">
+                    Loading the map connects to Google. See our{" "}
+                    <Link to={PRIVACY_PATH}>Privacy Policy</Link>.
+                  </p>
+                </div>
+              )}
             </div>
           </Reveal>
         </div>
@@ -312,14 +391,14 @@ function Field({
   type = "text",
   error,
   required,
-  defaultValue,
+  inputRef,
 }: {
   label: string;
   name: string;
   type?: string;
   error?: string;
   required?: boolean;
-  defaultValue?: string;
+  inputRef?: Ref<HTMLInputElement>;
 }) {
   return (
     <div className={`field ${error ? "field--error" : ""}`}>
@@ -331,7 +410,7 @@ function Field({
         id={name}
         name={name}
         type={type}
-        defaultValue={defaultValue}
+        ref={inputRef}
         aria-invalid={!!error}
         aria-describedby={error ? `${name}-err` : undefined}
       />
