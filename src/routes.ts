@@ -45,13 +45,13 @@ export type RouteDef = {
 };
 
 export const routes: RouteDef[] = [
-  { path: "/", Component: Home, indexable: true, lastmod: "release", priority: 1.0, navLabel: "Home" },
+  { path: "/", Component: Home, indexable: true, lastmod: "2026-12-14", priority: 1.0, navLabel: "Home" },
   {
     path: "/solutions",
     Component: lazyPage(() => import("./pages/Solutions")),
     module: "src/pages/Solutions.tsx",
     indexable: true,
-    lastmod: "release",
+    lastmod: "2026-12-14",
     priority: 0.9,
     navLabel: "Solutions",
   },
@@ -60,7 +60,7 @@ export const routes: RouteDef[] = [
     Component: servicePage(s.slug),
     module: "src/pages/ServicePage.tsx",
     indexable: true,
-    lastmod: "release",
+    lastmod: "2026-12-14",
     priority: 0.9,
   })),
   {
@@ -68,7 +68,7 @@ export const routes: RouteDef[] = [
     Component: lazyPage(() => import("./pages/Industries")),
     module: "src/pages/Industries.tsx",
     indexable: true,
-    lastmod: "release",
+    lastmod: "2026-12-14",
     priority: 0.8,
     navLabel: "Industries",
   },
@@ -77,7 +77,7 @@ export const routes: RouteDef[] = [
     Component: lazyPage(() => import("./pages/About")),
     module: "src/pages/About.tsx",
     indexable: true,
-    lastmod: "release",
+    lastmod: "2026-12-14",
     priority: 0.7,
     navLabel: "About",
   },
@@ -86,7 +86,7 @@ export const routes: RouteDef[] = [
     Component: lazyPage(() => import("./pages/Contact")),
     module: "src/pages/Contact.tsx",
     indexable: true,
-    lastmod: "release",
+    lastmod: "2026-12-14",
     priority: 0.8,
     navLabel: "Contact Us",
   },
@@ -95,7 +95,7 @@ export const routes: RouteDef[] = [
     Component: lazyPage(() => import("./pages/PrivacyPolicy")),
     module: "src/pages/PrivacyPolicy.tsx",
     indexable: true,
-    lastmod: "release",
+    lastmod: "2026-12-14",
     priority: 0.3,
   },
 ];
